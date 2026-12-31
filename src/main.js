@@ -147,7 +147,8 @@ async function loadTextures() {
     try {
       const texture = await textureLoader.loadAsync(asset(path));
       texture.colorSpace = THREE.SRGBColorSpace;
-      texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      texture.needsUpdate = true;
       if (repeat) texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
       apply(texture);
     } catch { /* The procedural materials stay when an image is unavailable. */ }
