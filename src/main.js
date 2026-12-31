@@ -99,7 +99,7 @@ window.AuraSlice?.exposeAction('crashInto', (speed, gap = 7) => {
 
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = .94;
-renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.5 : 1.75));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 Object.assign(camera, { near: .09, far: 1300 });
@@ -112,7 +112,7 @@ scene.fog = new THREE.FogExp2('#c3d6e0', .00150);
 scene.add(new THREE.HemisphereLight('#cfe3f5', '#8d8062', .85));
 const sun = new THREE.DirectionalLight('#fff1d8', 3.5);
 sun.castShadow = true;
-sun.shadow.mapSize.setScalar(coarse ? 1536 : 2048);
+sun.shadow.mapSize.setScalar(2048);
 Object.assign(sun.shadow, { normalBias: .05, bias: -.00016, radius: 1.6 });
 Object.assign(sun.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 150 });
 sun.shadow.camera.updateProjectionMatrix();
